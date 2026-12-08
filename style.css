@@ -26,9 +26,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hero{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--black)}
 .hero-left{padding:56px max(20px,calc((100vw - 1260px)/2 + 20px)) 56px max(20px,calc((100vw - 1260px)/2 + 20px));border-right:1px solid var(--black);display:flex;flex-direction:column;justify-content:center}
 .hero-kicker{letter-spacing:.34em;text-transform:uppercase;font-size:15px;font-weight:500;margin-bottom:38px}
-.hero-left h1{font-weight:900;text-transform:uppercase;font-size:clamp(42px,5.4vw,78px);line-height:.98;letter-spacing:-.01em;animation:d5In .7s ease both}
+.hero-left h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,4.9vw,70px);line-height:.98;letter-spacing:-.01em;animation:d5In .7s ease both}
 @keyframes d5In{from{transform:translateY(24px)}to{transform:translateY(0)}}
-.hero-tag{letter-spacing:.3em;text-transform:uppercase;font-size:clamp(17px,2.2vw,25px);font-weight:600;margin-top:20px}
+.hero-tag{letter-spacing:.24em;text-transform:uppercase;font-size:clamp(15px,1.9vw,21px);font-weight:600;margin-top:20px}
 .hero-p{font-size:19px;color:#2e2e2e;margin:30px 0 34px;max-width:44ch}
 .btn-black{background:var(--black);color:#fff;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15.5px;padding:16px 28px;display:inline-block;align-self:flex-start;min-height:52px}
 .btn-black:hover{background:#2b2b2b}
