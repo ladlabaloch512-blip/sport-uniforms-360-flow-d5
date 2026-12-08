@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hphone:hover{background:#2b2b2b}
 .burger{display:none;background:none;border:0;width:48px;height:48px;padding:12px;cursor:pointer}
 .burger span{display:block;height:2.5px;background:var(--black);margin:5px 0}
-.drawer{background:#fff;border-bottom:0 solid var(--black);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
+.drawer{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:0 solid var(--black);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
 .drawer.open{max-height:720px;visibility:visible;padding:8px 20px 16px;border-bottom-width:1px;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease}
 .drawer nav{display:flex;flex-direction:column}
 .drawer a{color:var(--black);text-decoration:none;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:15.5px;padding:13px 4px;border-bottom:1px solid var(--hair);min-height:44px}
@@ -157,3 +157,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* Multi-page structure (Part A conversion): the sports overview rows open
    their page, so their single-page top offset and rule are removed. */
 .mp-rows{margin-top:0;border-top:0}
+
+/* Part B mobile fix round (Chat 4 audit): 44px tap heights on phone widths
+   (footer nav links; header WhatsApp pill; sport-page crumb tabs) - tap area only. */
+@media(max-width:1020px){
+ .fnav a{display:inline-flex;align-items:center;min-height:44px}
+ .hphone{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+}
