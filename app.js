@@ -21,7 +21,33 @@ document.querySelectorAll('[data-quote-form]').forEach(function(f){
     f.querySelectorAll('[data-msg]').forEach(function(el){
       if(el.value){parts.push(el.getAttribute('data-msg')+': '+el.value);}
     });
+    f.querySelectorAll('input[type="file"][data-msg-file]').forEach(function(el){
+      if(el.files && el.files.length){parts.push(el.getAttribute('data-msg-file')+': '+el.files[0].name);}
+    });
     window.open('https://wa.me/14067438678?text='+encodeURIComponent(parts.join(' ')),'_blank');
+  });
+});
+/* Upload box (D5 quote form): show the chosen file name; drag and drop works.
+   The file itself is never uploaded anywhere - only its name joins the
+   WhatsApp message when the form is submitted. */
+document.querySelectorAll('.uploadbox input[type="file"]').forEach(function(inp){
+  var box=inp.closest('.uploadbox');
+  var nameEl=box.querySelector('.up-name');
+  function show(){
+    if(inp.files && inp.files.length){
+      nameEl.textContent='Selected: '+inp.files[0].name;
+      nameEl.hidden=false;
+    }
+  }
+  inp.addEventListener('change',show);
+  box.addEventListener('dragover',function(e){e.preventDefault();box.classList.add('drag');});
+  box.addEventListener('dragleave',function(){box.classList.remove('drag');});
+  box.addEventListener('drop',function(e){
+    e.preventDefault();box.classList.remove('drag');
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+      try{inp.files=e.dataTransfer.files;}catch(_){}
+      show();
+    }
   });
 });
 /* Customizer chips: single-select per group, choices go out on WhatsApp. */
@@ -33,6 +59,13 @@ document.querySelectorAll('[data-chip-group]').forEach(function(g){
     });
   });
 });
+/* Multi-select chip groups (D2 customiser, Team Details): each chip toggles
+   on its own and the selected set joins the WhatsApp message. */
+document.querySelectorAll('[data-chip-multi]').forEach(function(g){
+  g.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click',function(){ch.classList.toggle('sel')});
+  });
+});
 document.querySelectorAll('[data-customizer-send]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var panel=btn.closest('[data-customizer]');
@@ -40,6 +73,11 @@ document.querySelectorAll('[data-customizer-send]').forEach(function(btn){
     panel.querySelectorAll('[data-chip-group]').forEach(function(g){
       var sel=g.querySelector('.chip.sel');
       if(sel){parts.push(g.getAttribute('data-chip-group')+': '+sel.textContent.trim());}
+    });
+    panel.querySelectorAll('[data-chip-multi]').forEach(function(g){
+      var sels=[];
+      g.querySelectorAll('.chip.sel').forEach(function(c){sels.push(c.textContent.trim());});
+      if(sels.length){parts.push(g.getAttribute('data-chip-multi')+': '+sels.join(', '));}
     });
     panel.querySelectorAll('select[data-msg]').forEach(function(el){
       if(el.value){parts.push(el.getAttribute('data-msg')+': '+el.value);}

@@ -19,12 +19,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hphone:hover{background:#2b2b2b}
 .burger{display:none;background:none;border:0;width:48px;height:48px;padding:12px;cursor:pointer}
 .burger span{display:block;height:2.5px;background:var(--black);margin:5px 0}
-.drawer{display:none;background:#fff;border-bottom:1px solid var(--black);padding:8px 20px 16px}
+.drawer{background:#fff;border-bottom:0 solid var(--black);padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease,visibility 0s linear .34s}
+.drawer.open{max-height:720px;visibility:visible;padding:8px 20px 16px;border-bottom-width:1px;transition:max-height .34s ease,padding .34s ease,border-bottom-width .34s ease}
 .drawer nav{display:flex;flex-direction:column}
 .drawer a{color:var(--black);text-decoration:none;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:15.5px;padding:13px 4px;border-bottom:1px solid var(--hair);min-height:44px}
 .drawer-wa{display:block;margin-top:12px;background:var(--black);color:#fff!important;text-align:center;padding:14px 4px!important;border:0!important}
 .hero{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--black)}
-.hero-left{padding:56px max(20px,calc((100vw - 1260px)/2 + 20px)) 56px max(20px,calc((100vw - 1260px)/2 + 20px));border-right:1px solid var(--black);display:flex;flex-direction:column;justify-content:center}
+.hero-left{padding:56px 36px 56px max(20px,calc((100vw - 1260px)/2 + 20px));border-right:1px solid var(--black);display:flex;flex-direction:column;justify-content:center}
 .hero-kicker{letter-spacing:.34em;text-transform:uppercase;font-size:15px;font-weight:500;margin-bottom:38px}
 .hero-left h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,4.9vw,70px);line-height:.98;letter-spacing:-.01em;animation:d5In .7s ease both}
 @keyframes d5In{from{transform:translateY(24px)}to{transform:translateY(0)}}
@@ -38,7 +39,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalogue{background:var(--bg);padding:60px 0 68px}
 .cat-title{font-weight:900;text-transform:uppercase;text-align:center;font-size:clamp(32px,4.8vw,54px);letter-spacing:-.01em}
 .samples-note{text-align:center;color:var(--grey);font-size:14.5px;margin:12px 0 38px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .tile{text-decoration:none;color:var(--black);display:block}
 .tile-img{display:block;background:#e9e9e6;overflow:hidden}
 .tile-img img{width:100%;height:250px;object-fit:cover;transition:transform .5s ease}
@@ -90,15 +91,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .step p{color:#2e2e2e}
 .faq-h{font-weight:900;text-transform:uppercase;font-size:26px;margin-bottom:10px}
 .faq details{border-bottom:1px solid var(--hair)}
-.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style:none;min-height:44px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 36px 14px 0;list-style:none;min-height:44px;position:relative}
+.faq summary::after{content:"+";position:absolute;right:2px;top:12px;font-size:22px;color:var(--black);line-height:1}
+.faq details[open ] summary::after{content:"−"}
 .faq summary::-webkit-details-marker{display:none}
 .faq .faq-body p{color:#2e2e2e;padding:0 0 14px}
 .ord-right{border-left:1px solid var(--hair);padding-left:48px}
 .quoteform{border:1px solid var(--hair);padding:28px}
+.fnote{grid-column:1/-1;font-size:14.5px;color:var(--grey);margin:0}
 .quoteform h3{font-weight:900;text-transform:uppercase;font-size:27px;margin-bottom:20px}
 .quoteform input,.quoteform select,.quoteform textarea{width:100%;border:1.5px solid #8f8f8a;border-radius:0;padding:14px;font:inherit;font-size:16px;margin-bottom:14px;color:var(--black);min-height:48px;background:#fff}
 .submit{width:100%;background:var(--black);color:#fff;border:0;font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:16.5px;padding:16px;cursor:pointer;min-height:52px}
 .submit:hover{background:#2b2b2b}
+.uploadbox{display:block;border:1.5px dashed #8f8f8a;padding:22px 16px;text-align:center;cursor:pointer;margin-bottom:14px;background:#fff}
+.uploadbox:hover,.uploadbox.drag{border-color:var(--black);background:#fafafa}
+.uploadbox input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.up-txt{font-size:16.5px;line-height:1.45;color:var(--black)}
+.up-name{display:block;margin-top:10px;font-weight:700;font-size:15px}
 .wabar{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--black);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:16.5px;line-height:1.3;padding:18px;margin-top:18px;text-align:left}
 .wabar:hover{background:#2b2b2b}
 .about{padding:60px 0;background:var(--bg)}
@@ -110,7 +119,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .contact-p{font-size:18.5px;color:#2e2e2e;max-width:58ch;margin-bottom:24px}
 .footer{border-top:1px solid var(--hair);padding:20px 0}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.fnav{display:flex;gap:10px;align-items:center}
+.fnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fnav a{color:var(--black);text-decoration:none;padding:8px 0}
 .credit{font-weight:600}
 [data-anim]{transition:transform .55s ease}
@@ -119,7 +128,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:1020px){
  .dnav{display:none}
  .burger{display:block;margin-left:auto}
- .drawer.open{display:block}
  .hero{grid-template-columns:1fr}
  .hero-left{border-right:0;padding:40px 20px}
  .hero-right{padding:16px}
@@ -138,7 +146,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .sf-photos img{height:150px}
  .sportrow{grid-template-columns:1fr}
  .sportrow img{width:100%;height:170px}
- .hphone{display:none}
- .brand img{width:62px;height:60px}
- .crumb-r{display:none}
+ .hphone{font-size:12.5px;padding:10px 11px}
+ .hwrap{gap:12px}
+ .brand img{width:54px;height:52px}
+ .sizetable{min-width:0}
+ .sizetable th,.sizetable td{padding:9px 8px}
+ .hero-left h1{font-size:36px}
 }
