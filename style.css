@@ -165,3 +165,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .hphone{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
  .crumbs a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Home extension (Snow's order): link-through rows and teaser text under
+   the pictured hero. The customisation section needs the sportfeat top
+   padding the crumb bar normally provides, and its spec table sits in a
+   measure close to the sport pages' right column. */
+.hm-more{text-align:center;margin-top:40px}
+.hm-more.left{text-align:left;margin-top:18px}
+.hm-spec{padding-top:56px}
+.hm-panel{max-width:640px}
+.hm-p{max-width:62ch;margin-bottom:14px;color:#2e2e2e}
